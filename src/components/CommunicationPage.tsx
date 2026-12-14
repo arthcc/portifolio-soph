@@ -12,7 +12,13 @@ function CommunicationColumn({ lang, heading, items }: CommunicationColumnProps)
       <h1>{t(heading, lang)}</h1>
       <div className="communication-list">
         {items.map((item) => (
-          <a className="communication-item" href={item.href} key={item.id}>
+          <a
+            className="communication-item"
+            href={item.href}
+            key={item.id}
+            target="_blank"
+            rel="noreferrer"
+          >
             <span className="item-copy">
               <strong>{item.title}</strong>
               <small>{t(item.meta, lang)}</small>
@@ -49,7 +55,7 @@ export function CommunicationPage({
         </section>
         <section className="communication-column">
           <CommunicationColumn lang={lang} heading={articlesHeading} items={articles} />
-          <a className="see-more" href={more.href}>
+          <a className="see-more" href={more.href} target="_blank" rel="noreferrer">
             ⟶ [{t(more.label, lang)}]
           </a>
         </section>

@@ -1,19 +1,79 @@
 {
   "design/autorias": [
     {
-      "id": "poster-04",
-      "src": "/images/design/autorias/poster-04.jpg",
+      "id": "124",
+      "src": "/images/design/autorias/124.jpg",
       "width": 1414,
       "height": 2000
     },
     {
-      "id": "poster-05",
-      "src": "/images/design/autorias/poster-05.jpg",
+      "id": "byrne",
+      "src": "/images/design/autorias/byrne.jpg",
+      "width": 1606,
+      "height": 2000
+    },
+    {
+      "id": "cameron",
+      "src": "/images/design/autorias/cameron.jpg",
+      "width": 1414,
+      "height": 2000
+    },
+    {
+      "id": "eliminadorzinho",
+      "src": "/images/design/autorias/eliminadorzinho.jpg",
+      "width": 1500,
+      "height": 2000
+    },
+    {
+      "id": "emily",
+      "src": "/images/design/autorias/emily.jpg",
+      "width": 1294,
+      "height": 2000
+    },
+    {
+      "id": "eu-e-voce",
+      "src": "/images/design/autorias/eu-e-voce.jpg",
+      "width": 1413,
+      "height": 2000
+    },
+    {
+      "id": "godzilla",
+      "src": "/images/design/autorias/godzilla.jpg",
+      "width": 1414,
+      "height": 2000
+    },
+    {
+      "id": "hardcore",
+      "src": "/images/design/autorias/hardcore.jpg",
+      "width": 1414,
+      "height": 2000
+    },
+    {
+      "id": "heavymetal",
+      "src": "/images/design/autorias/heavymetal.jpg",
+      "width": 1414,
+      "height": 2000
+    },
+    {
+      "id": "jarvis",
+      "src": "/images/design/autorias/jarvis.jpg",
       "width": 1414,
       "height": 2000
     }
   ],
   "design/flyers": [
+    {
+      "id": "a3",
+      "src": "/images/design/flyers/a3.jpg",
+      "width": 1414,
+      "height": 2000
+    },
+    {
+      "id": "ig-post",
+      "src": "/images/design/flyers/ig-post.jpg",
+      "width": 1414,
+      "height": 2000
+    },
     {
       "id": "poster-01",
       "src": "/images/design/flyers/poster-01.jpg",
@@ -30,6 +90,24 @@
       "id": "poster-03",
       "src": "/images/design/flyers/poster-03.jpg",
       "width": 1414,
+      "height": 2000
+    },
+    {
+      "id": "poster-04",
+      "src": "/images/design/flyers/poster-04.jpg",
+      "width": 1414,
+      "height": 2000
+    },
+    {
+      "id": "poster-05",
+      "src": "/images/design/flyers/poster-05.jpg",
+      "width": 1414,
+      "height": 2000
+    },
+    {
+      "id": "repefest-halloween-blumenau",
+      "src": "/images/design/flyers/repefest-halloween-blumenau.jpg",
+      "width": 1500,
       "height": 2000
     }
   ],

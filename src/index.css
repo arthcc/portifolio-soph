@@ -1,11 +1,20 @@
-@import url('https://fonts.googleapis.com/css2?family=Gaegu:wght@400;700&family=Space+Mono&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Space+Mono&display=swap');
 @import 'tailwindcss';
+
+/* Providence Sans — only a bold cut exists, so it serves every weight. */
+@font-face {
+  font-family: 'Providence Sans';
+  src: url('/fonts/providence-sans-bold.woff2') format('woff2');
+  font-weight: 100 900;
+  font-style: normal;
+  font-display: swap;
+}
 
 @layer base {
   :root {
     color: #fff;
     background: #0a0a0a;
-    font-family: 'Gaegu', cursive;
+    font-family: 'Providence Sans', cursive;
     font-synthesis: none;
   }
 
@@ -202,7 +211,7 @@
   --topbar-h: 5.5rem;
   --pilebar-h: 3.4rem;
   --mono: 'Space Mono', 'Courier Prime', monospace;
-  --hand: 'Gaegu', cursive;
+  --hand: 'Providence Sans', cursive;
   --grain: url("data:image/svg+xml,%3Csvg viewBox='0 0 180 180' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='g'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.92' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23g)' opacity='.3'/%3E%3C/svg%3E");
 }
 

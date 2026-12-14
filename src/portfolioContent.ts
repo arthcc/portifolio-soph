@@ -132,6 +132,71 @@ const posterInfo: Record<string, { title: string; event: Localized; alt: string 
     event: { pt: "itiban comics / curitiba", en: "itiban comics / curitiba" },
     alt: "Cartaz do Repeteco de Bolso com ilustração de gatinhos",
   },
+  "repefest-halloween-blumenau": {
+    title: "repefest halloween",
+    event: { pt: "cafundó bar cultural / blumenau", en: "cafundó bar cultural / blumenau" },
+    alt: "Cartaz do Repefest Halloween Blumenau com ilustração de um lobo de gravata-borboleta",
+  },
+  a3: {
+    title: "eliminadorzinho + feralkat",
+    event: { pt: "royalty café / revista repeteco", en: "royalty café / revista repeteco" },
+    alt: "Cartaz rosa com um anjinho desenhado e padrão de flores",
+  },
+  "ig-post": {
+    title: "quem é você, alice? + synx",
+    event: { pt: "shiva alt-bar / goiânia", en: "shiva alt-bar / goiânia" },
+    alt: "Cartaz azul com estrelas e anjos em gravura",
+  },
+  "124": {
+    title: "there is only dance music in times of war",
+    event: { pt: "autoral", en: "personal" },
+    alt: "Cartaz vermelho com cavalos desenhados em preto",
+  },
+  byrne: {
+    title: "remove the water",
+    event: { pt: "autoral", en: "personal" },
+    alt: "Cartaz rosa e azul com um rosto entre as mãos e texto repetido",
+  },
+  cameron: {
+    title: "cameron winter",
+    event: { pt: "autoral", en: "personal" },
+    alt: "Cartaz com retrato de Cameron Winter e uma pomba branca",
+  },
+  "eliminadorzinho": {
+    title: "não consigo olhar nos seus olhos",
+    event: { pt: "autoral", en: "personal" },
+    alt: "Cartaz amarelo e vermelho com foto atrás de grades",
+  },
+  emily: {
+    title: "emily green",
+    event: { pt: "autoral", en: "personal" },
+    alt: "Cartaz em preto e branco de Emily Green tocando guitarra",
+  },
+  "eu-e-voce": {
+    title: "eu e você, você e eu",
+    event: { pt: "autoral", en: "personal" },
+    alt: "Cartaz azul-marinho com doze estrelas geométricas",
+  },
+  godzilla: {
+    title: "eu sou mais eu sem você",
+    event: { pt: "autoral", en: "personal" },
+    alt: "Cartaz com gravura do Godzilla e texto em branco",
+  },
+  hardcore: {
+    title: "god is real",
+    event: { pt: "autoral", en: "personal" },
+    alt: "Cartaz com a frase “traded my firstborn to see Cameron Winter live”",
+  },
+  heavymetal: {
+    title: "heavy metal",
+    event: { pt: "autoral", en: "personal" },
+    alt: "Cartaz sépia com pincelada grande e texto manuscrito",
+  },
+  jarvis: {
+    title: "what would you do for an encore?",
+    event: { pt: "autoral", en: "personal" },
+    alt: "Cartaz laranja com três figuras de terno dançando",
+  },
 }
 
 /* ------------------------------------------------------------------ */
@@ -220,25 +285,25 @@ export const portfolioContent = {
   communication: {
     projectsHeading: { pt: "social media & conteúdo", en: "social media & content" },
     articlesHeading: { pt: "redação & entrevistas", en: "writing & interviews" },
-    more: { label: { pt: "ver mais", en: "see more" }, href: "#/comunicacao" },
+    more: { label: { pt: "ver mais", en: "see more" }, href: "https://linktr.ee/sophialino" },
     projects: [
       {
         id: "repeteco",
         title: "revista repeteco",
         meta: { pt: "direção de arte / editorial", en: "art direction / editorial" },
-        href: "#/comunicacao",
+        href: "https://www.instagram.com/revistarepeteco/",
       },
       {
         id: "interzine",
         title: "interzine brasil",
         meta: { pt: "gestão / cobertura", en: "management / coverage" },
-        href: "#/comunicacao",
+        href: "https://www.instagram.com/interzinebrasil/",
       },
       {
         id: "estranhos-encontros",
         title: "estranhos encontros: são paulo independent film festival",
         meta: { pt: "comunicação / social media", en: "communication / social media" },
-        href: "#/comunicacao",
+        href: "https://www.instagram.com/estranhosencontros/",
       },
     ] satisfies CommunicationItem[],
     articles: [
@@ -246,19 +311,19 @@ export const portfolioContent = {
         id: "mike-kinsella",
         title: "mike kinsella",
         meta: { pt: "entrevista / mad sound", en: "interview / mad sound" },
-        href: "#/comunicacao",
+        href: "https://www.madsound.com.br/entrevista-mike-kinsella",
       },
       {
         id: "naoko-yamano",
         title: "naoko yamano (shonen knife)",
         meta: { pt: "entrevista / mad sound", en: "interview / mad sound" },
-        href: "#/comunicacao",
+        href: "https://www.madsound.com.br/entrevista-shonen-knife",
       },
       {
         id: "pulp-buenos-aires",
         title: "pulp em buenos aires",
         meta: { pt: "cobertura / wikimetal", en: "coverage / wikimetal" },
-        href: "#/comunicacao",
+        href: "https://www.wikimetal.com.br/pulp-se-apresenta-em-buenos-aires",
       },
     ] satisfies CommunicationItem[],
   },
@@ -287,7 +352,9 @@ export const portfolioContent = {
     email: "oi@sophialino.com",
     copy: { pt: "[copiar]", en: "[copy]" },
     copied: { pt: "[copiado]", en: "[copied]" },
-    links: [] as readonly { label: string; href: string }[],
+    links: [
+      { label: "linktree", href: "https://linktr.ee/sophialino" },
+    ] as readonly { label: string; href: string }[],
   },
 
   /* ---------- sobre mim ---------- */
