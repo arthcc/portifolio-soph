@@ -19,7 +19,6 @@ Cada pasta vira uma pilha automaticamente:
 
 ```
 media/originals/
-  home/                    rastro de imagens do cursor na página inicial
   fotografia/festivais/    pilha "festivais"
   fotografia/shows/        pilha "shows"
   fotografia/35mm/         pilha "35mm"
@@ -51,7 +50,7 @@ src/
   index.css                 estilos
   components/
     TopNavigation.tsx       menu + seletor de idioma
-    HomeCanvas.tsx          doodle + rastro de imagens
+    HomeCanvas.tsx          doodle + emaranhado de cabos P10
     PhotographyGallery.tsx  pilhas de fotos → grid
     CommunicationPage.tsx   duas colunas
     DesignPage.tsx          pilhas de cartazes que se espalham, arrastáveis

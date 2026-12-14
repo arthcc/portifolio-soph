@@ -4,7 +4,6 @@
  *
  * PHOTOS & POSTERS come from folders, not from this file:
  *   1. drop the full-size file into media/originals/<folder>/
- *        home/                     cursor trail on the home page
  *        fotografia/festivais/     pile "festivais"
  *        fotografia/shows/         pile "shows"
  *        fotografia/35mm/          pile "35mm"
@@ -250,13 +249,22 @@ export const portfolioContent = {
     menuClose: { pt: "fechar ×", en: "close ×" },
     back: { pt: "voltar", en: "back" },
     reshuffle: { pt: "embaralhar", en: "reshuffle" },
+    cables: {
+      reset: { pt: "voltar os cabos ao lugar", en: "put the cables back" },
+      sound: { pt: "ligar ou desligar o som", en: "turn sound on or off" },
+      soundOn: { pt: "som: on", en: "sound: on" },
+      soundOff: { pt: "som: off", en: "sound: off" },
+      hint: {
+        pt: "arraste os cabos · clique duplo enrola",
+        en: "drag the cables · double-click to coil",
+      },
+    },
   },
 
-  /* ---------- home: doodle + cursor image trail ---------- */
+  /* ---------- home: doodle + tangle of P10 cables ---------- */
   home: {
     doodle: "/brand/doodle.png",
     doodleAlt: "rosto desenhado à mão com óculos redondos e cabelo bagunçado",
-    trailImages: folder("home").map((image) => image.src),
   },
 
   /* ---------- fotografia ---------- */

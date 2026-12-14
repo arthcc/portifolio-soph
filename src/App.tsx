@@ -1,4 +1,4 @@
-import { useEffect, useState, type MouseEvent } from "react"
+import { useEffect, useMemo, useState, type MouseEvent } from "react"
 import { AboutPage } from "./components/AboutPage"
 import { CommunicationPage } from "./components/CommunicationPage"
 import { ContactPage } from "./components/ContactPage"
@@ -6,7 +6,7 @@ import { DesignPage } from "./components/DesignPage"
 import { HomeCanvas } from "./components/HomeCanvas"
 import { PhotographyGallery } from "./components/PhotographyGallery"
 import { TopNavigation } from "./components/TopNavigation"
-import { portfolioContent, type Lang } from "./portfolioContent"
+import { portfolioContent, t, type Lang } from "./portfolioContent"
 
 type Route = "home" | "gallery" | "communication" | "design" | "contact" | "about"
 
@@ -50,6 +50,16 @@ export default function App() {
   const [route, setRoute] = useState(getRoute)
   const [lang, setLang] = useState<Lang>(getInitialLang)
   const [designLeaving, setDesignLeaving] = useState(false)
+  const cableLabels = useMemo(
+    () => ({
+      reset: t(ui.cables.reset, lang),
+      sound: t(ui.cables.sound, lang),
+      soundOn: t(ui.cables.soundOn, lang),
+      soundOff: t(ui.cables.soundOff, lang),
+      hint: t(ui.cables.hint, lang),
+    }),
+    [ui, lang],
+  )
 
   useEffect(() => {
     const updateRoute = () => setRoute(getRoute())
@@ -120,7 +130,7 @@ export default function App() {
         <HomeCanvas
           doodle={home.doodle}
           doodleAlt={home.doodleAlt}
-          images={home.trailImages}
+          labels={cableLabels}
         />
       )}
     </main>
