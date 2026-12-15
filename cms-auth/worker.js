@@ -247,6 +247,62 @@ const treeIsAllowed = (body) =>
       WRITABLE.some((pattern) => pattern.test(entry.path)),
   )
 
+/** Files of a tree, path -> "mode sha". */
+async function treeFiles(sha, env, headers) {
+  const response = await fetch(`${GITHUB}/repos/${env.GITHUB_REPO}/git/trees/${sha}?recursive=1`, { headers })
+  if (!response.ok) throw new Error(`tree ${sha} not readable (${response.status})`)
+  const data = await response.json()
+  if (data.truncated) throw new Error("tree too large to check")
+  const files = new Map()
+  for (const entry of data.tree) if (entry.type !== "tree") files.set(entry.path, `${entry.mode} ${entry.sha}`)
+  return files
+}
+
+async function getJson(url, headers) {
+  const response = await fetch(url, { headers })
+  if (!response.ok) throw new Error(`GitHub ${response.status}`)
+  return response.json()
+}
+
+/**
+ * Checks a write before it reaches GitHub; returns why it is refused, or "".
+ *   trees:   new entries only touch WRITABLE paths
+ *   commits: exactly one parent, the current main, and the tree differs from
+ *            main's only in WRITABLE paths (so an old or foreign tree is refused)
+ *   ref:     only { sha } — no force, so GitHub accepts fast-forwards only
+ */
+async function checkWrite(path, body, env, headers) {
+  if (path === "/git/blobs") {
+    return Object.keys(body).every((key) => key === "content" || key === "encoding") ? "" : "Unexpected fields"
+  }
+  if (path === "/git/trees") return treeIsAllowed(body) ? "" : "Path not allowed"
+  if (path === "/git/refs/heads/main") {
+    const keys = Object.keys(body)
+    return keys.length === 1 && keys[0] === "sha" && /^[0-9a-f]{40}$/.test(body.sha) ? "" : "Only a fast-forward to a sha"
+  }
+  if (path === "/git/commits") {
+    const keys = Object.keys(body)
+    if (!keys.every((key) => ["message", "tree", "parents"].includes(key))) return "Unexpected fields"
+    if (typeof body.tree !== "string" || !/^[0-9a-f]{40}$/.test(body.tree)) return "Invalid tree"
+    const main = await getJson(`${GITHUB}/repos/${env.GITHUB_REPO}/git/ref/heads/main`, headers)
+    if (!Array.isArray(body.parents) || body.parents.length !== 1 || body.parents[0] !== main.object.sha) {
+      return "Parent must be the current main"
+    }
+    const parent = await getJson(`${GITHUB}/repos/${env.GITHUB_REPO}/git/commits/${main.object.sha}`, headers)
+    const [before, after] = await Promise.all([
+      treeFiles(parent.tree.sha, env, headers),
+      treeFiles(body.tree, env, headers),
+    ])
+    for (const file of new Set([...before.keys(), ...after.keys()])) {
+      if (before.get(file) !== after.get(file) && !WRITABLE.some((pattern) => pattern.test(file))) {
+        return `Change outside the editable files: ${file}`
+      }
+    }
+    return ""
+  }
+  return "Not allowed"
+}
+
 async function proxy(request, env, url, cors) {
   const session = await readSession(request, env)
   if (!session) return json({ message: "Bad credentials" }, 401, cors)
@@ -263,23 +319,23 @@ async function proxy(request, env, url, cors) {
     return json({ message: "Not Found" }, 404, cors)
   }
 
+  const headers = githubHeaders(`token ${await installationToken(env)}`)
+
   let body
   if (method !== "GET") {
     body = await request.text()
-    if (path === "/git/trees") {
-      let parsed
-      try {
-        parsed = JSON.parse(body)
-      } catch {
-        return json({ message: "Invalid JSON" }, 400, cors)
-      }
-      if (!treeIsAllowed(parsed)) return json({ message: "Path not allowed" }, 403, cors)
+    let parsed
+    try {
+      parsed = JSON.parse(body)
+    } catch {
+      return json({ message: "Invalid JSON" }, 400, cors)
     }
+    const problem = await checkWrite(path, parsed, env, headers)
+    if (problem) return json({ message: problem }, 403, cors)
   }
   // Only the file reads take a query (?ref=main).
   const search = path.startsWith("/contents/") ? `?ref=main` : ""
 
-  const headers = githubHeaders(`token ${await installationToken(env)}`)
   for (const name of FORWARD_HEADERS) {
     const value = request.headers.get(name)
     if (value) headers[name] = value
