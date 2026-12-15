@@ -81,29 +81,29 @@
           "image": "/images/fotografia/festivais/greep-06.jpg",
           "width": 1333,
           "height": 2000,
-          "band": "greep",
-          "venue": ""
+          "band": "Geordie Greep",
+          "venue": "Balaclava Fest 2025"
         },
         {
           "image": "/images/fotografia/festivais/greep-20.jpg",
           "width": 1333,
           "height": 2000,
-          "band": "greep",
-          "venue": ""
+          "band": "Geordie Greep",
+          "venue": "Balaclava Fest 2025"
         },
         {
           "image": "/images/fotografia/festivais/stereolab-01.jpg",
           "width": 1333,
           "height": 2000,
           "band": "stereolab",
-          "venue": ""
+          "venue": "Balaclava Fest 2025"
         },
         {
           "image": "/images/fotografia/festivais/stereolab-02.jpg",
           "width": 1333,
           "height": 2000,
           "band": "stereolab",
-          "venue": ""
+          "venue": "Balaclava Fest 2025"
         },
         {
           "image": "/images/fotografia/festivais/winona-098.jpg",
@@ -155,13 +155,6 @@
           "height": 2000,
           "band": "",
           "venue": ""
-        },
-        {
-          "image": "/images/fotografia/shows/sophia-crowd-01.jpg",
-          "width": 2000,
-          "height": 1333,
-          "band": "magnólia",
-          "venue": "hangar 110, são paulo"
         }
       ]
     },
