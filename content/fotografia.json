@@ -5,70 +5,77 @@
         "pt": "festivais",
         "en": "festivals"
       },
-      "fourPerRow": true,
+      "fourPerRow": false,
       "photos": [
         {
           "image": "/images/fotografia/festivais/mg-0499.jpg",
           "width": 2000,
           "height": 1333,
-          "band": "",
-          "venue": ""
-        },
-        {
-          "image": "/images/fotografia/festivais/mg-0551.jpg",
-          "width": 1333,
-          "height": 2000,
-          "band": "",
-          "venue": ""
-        },
-        {
-          "image": "/images/fotografia/festivais/mg-1201.jpg",
-          "width": 1333,
-          "height": 2000,
-          "band": "",
-          "venue": ""
+          "band": "Budang",
+          "venue": "Balaclava Fest 2026"
         },
         {
           "image": "/images/fotografia/festivais/mg-2326.jpg",
           "width": 1333,
           "height": 2000,
-          "band": "",
-          "venue": ""
-        },
-        {
-          "image": "/images/fotografia/festivais/mg-2402.jpg",
-          "width": 1333,
-          "height": 2000,
-          "band": "",
-          "venue": ""
-        },
-        {
-          "image": "/images/fotografia/festivais/edg01579.jpg",
-          "width": 1501,
-          "height": 2000,
-          "band": "",
-          "venue": ""
-        },
-        {
-          "image": "/images/fotografia/festivais/edg01965.jpg",
-          "width": 1500,
-          "height": 2000,
-          "band": "",
-          "venue": ""
-        },
-        {
-          "image": "/images/fotografia/festivais/edg02483.jpg",
-          "width": 1500,
-          "height": 2000,
-          "band": "",
-          "venue": ""
+          "band": "DIIV",
+          "venue": "Balaclava Fest 2026"
         },
         {
           "image": "/images/fotografia/festivais/edg02631.jpg",
           "width": 1500,
           "height": 2000,
-          "band": "",
-          "venue": ""
+          "band": "Cameron Winter",
+          "venue": "C6 Lab"
+        },
+        {
+          "image": "/images/fotografia/festivais/edg01579.jpg",
+          "width": 1501,
+          "height": 2000,
+          "band": "The XX",
+          "venue": "C6 Fest '26"
+        },
+        {
+          "image": "/images/fotografia/festivais/mg-0551.jpg",
+          "width": 1333,
+          "height": 2000,
+          "band": "Budang",
+          "venue": "Balaclava Fest 2026"
+        },
+        {
+          "image": "/images/fotografia/festivais/edg01965.jpg",
+          "width": 1500,
+          "height": 2000,
+          "band": "Magdalena Bay",
+          "venue": "C6 Fest '26"
+        },
+        {
+          "image": "/images/fotografia/festivais/mg-1201.jpg",
+          "width": 1333,
+          "height": 2000,
+          "band": "Wednesday",
+          "venue": "Balaclava Fest 2026"
+        },
+        {
+          "image": "/images/fotografia/festivais/winona-098.jpg",
+          "width": 1333,
+          "height": 2000,
+          "band": "Winona Riders",
+          "venue": "Balaclava Fest 2026"
+        },
+        {
+          "image": "/images/fotografia/festivais/mg-2402.jpg",
+          "width": 1333,
+          "height": 2000,
+          "band": "DIIV",
+          "venue": "Balaclava Fest 2026"
+        },
+        {
+          "image": "/images/fotografia/festivais/edg02483.jpg",
+          "width": 1500,
+          "height": 2000,
+          "band": "Cameron Winter",
+          "venue": "C6 Lab"
         },
         {
           "image": "/images/fotografia/festivais/gab-21.jpg",
@@ -95,22 +102,15 @@
           "image": "/images/fotografia/festivais/stereolab-01.jpg",
           "width": 1333,
           "height": 2000,
-          "band": "stereolab",
+          "band": "Stereolab",
           "venue": "Balaclava Fest 2025"
         },
         {
           "image": "/images/fotografia/festivais/stereolab-02.jpg",
           "width": 1333,
           "height": 2000,
-          "band": "stereolab",
+          "band": "Stereolab",
           "venue": "Balaclava Fest 2025"
-        },
-        {
-          "image": "/images/fotografia/festivais/winona-098.jpg",
-          "width": 1333,
-          "height": 2000,
-          "band": "Winona Riders",
-          "venue": "Balaclava Fest 2026"
         },
         {
           "image": "/images/fotografia/festivais/winona-114.jpg",
@@ -124,21 +124,21 @@
           "width": 1333,
           "height": 2000,
           "band": "Yo La Tengo",
-          "venue": ""
+          "venue": "Balaclava Fest 2025"
         },
         {
           "image": "/images/fotografia/festivais/yolatengo-09.jpg",
           "width": 1333,
           "height": 2000,
           "band": "Yo La Tengo",
-          "venue": ""
+          "venue": "Balaclava Fest 2025"
         },
         {
           "image": "/images/fotografia/festivais/yolatengo.jpg",
           "width": 1333,
           "height": 2000,
           "band": "Yo La Tengo",
-          "venue": ""
+          "venue": "Balaclava Fest 2025"
         }
       ]
     },
