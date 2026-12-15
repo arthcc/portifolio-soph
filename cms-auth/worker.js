@@ -201,7 +201,7 @@ function corsHeaders(request, env) {
   if (!origin || !list(env.ALLOWED_ORIGINS).includes(origin.toLowerCase())) return {}
   return {
     "Access-Control-Allow-Origin": origin,
-    "Access-Control-Allow-Methods": "GET, POST, PUT, PATCH, DELETE, OPTIONS",
+    "Access-Control-Allow-Methods": "GET, POST, PATCH, OPTIONS",
     "Access-Control-Allow-Headers":
       request.headers.get("Access-Control-Request-Headers") ?? "Authorization, Content-Type, Accept",
     "Access-Control-Expose-Headers":
@@ -215,23 +215,79 @@ function corsHeaders(request, env) {
 
 const FORWARD_HEADERS = ["accept", "content-type"]
 
+/**
+ * Only the calls the edit mode makes (src/editor/api.ts), each with its method.
+ * Paths are relative to /repos/<GITHUB_REPO>.
+ */
+const SHA = "[0-9a-f]{40}"
+const ALLOWED_CALLS = [
+  ["GET", /^\/contents\/content\/(fotografia|design)\.json$/],
+  ["GET", /^\/git\/ref\/heads\/main$/],
+  ["GET", new RegExp(`^/git/commits/${SHA}$`)],
+  ["POST", /^\/git\/blobs$/],
+  ["POST", /^\/git\/trees$/],
+  ["POST", /^\/git\/commits$/],
+  ["PATCH", /^\/git\/refs\/heads\/main$/],
+]
+
+/** Files a published edit may write or delete. */
+const WRITABLE = [
+  /^content\/(fotografia|design)\.json$/,
+  /^public\/images\/[a-z0-9_-]+(\/[a-z0-9_-]+)*\/[a-z0-9_.-]+\.(jpe?g|png|webp)$/i,
+]
+
+const treeIsAllowed = (body) =>
+  Array.isArray(body?.tree) &&
+  body.tree.every(
+    (entry) =>
+      typeof entry?.path === "string" &&
+      !entry.path.split("/").some((part) => part === ".." || part === ".") &&
+      entry.mode === "100644" &&
+      entry.type === "blob" &&
+      WRITABLE.some((pattern) => pattern.test(entry.path)),
+  )
+
 async function proxy(request, env, url, cors) {
   const session = await readSession(request, env)
   if (!session) return json({ message: "Bad credentials" }, 401, cors)
 
-  const path = url.pathname.slice("/api/v3".length) || "/"
-  const repo = env.GITHUB_REPO.toLowerCase()
-  if (!path.toLowerCase().startsWith(`/repos/${repo}/`)) return json({ message: "Not Found" }, 404, cors)
+  const repoPrefix = `/api/v3/repos/${env.GITHUB_REPO}`
+  const raw = url.pathname
+  // Encoded or dot segments could slip past the patterns below.
+  if (/%|\/\.\.?(\/|$)/.test(raw) || raw.slice(0, repoPrefix.length).toLowerCase() !== repoPrefix.toLowerCase()) {
+    return json({ message: "Not Found" }, 404, cors)
+  }
+  const path = raw.slice(repoPrefix.length)
+  const method = request.method
+  if (!ALLOWED_CALLS.some(([allowedMethod, pattern]) => allowedMethod === method && pattern.test(path))) {
+    return json({ message: "Not Found" }, 404, cors)
+  }
+
+  let body
+  if (method !== "GET") {
+    body = await request.text()
+    if (path === "/git/trees") {
+      let parsed
+      try {
+        parsed = JSON.parse(body)
+      } catch {
+        return json({ message: "Invalid JSON" }, 400, cors)
+      }
+      if (!treeIsAllowed(parsed)) return json({ message: "Path not allowed" }, 403, cors)
+    }
+  }
+  // Only the file reads take a query (?ref=main).
+  const search = path.startsWith("/contents/") ? `?ref=main` : ""
 
   const headers = githubHeaders(`token ${await installationToken(env)}`)
   for (const name of FORWARD_HEADERS) {
     const value = request.headers.get(name)
     if (value) headers[name] = value
   }
-  const upstream = await fetch(`${GITHUB}${path}${url.search}`, {
-    method: request.method,
+  const upstream = await fetch(`${GITHUB}/repos/${env.GITHUB_REPO}${path}${search}`, {
+    method,
     headers,
-    body: ["GET", "HEAD"].includes(request.method) ? undefined : request.body,
+    body,
   })
 
   const responseHeaders = new Headers(upstream.headers)
