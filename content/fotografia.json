@@ -1,0 +1,276 @@
+{
+  "piles": [
+    {
+      "label": {
+        "pt": "festivais",
+        "en": "festivals"
+      },
+      "fourPerRow": true,
+      "photos": [
+        {
+          "image": "/images/fotografia/festivais/mg-0499.jpg",
+          "width": 2000,
+          "height": 1333,
+          "band": "",
+          "venue": ""
+        },
+        {
+          "image": "/images/fotografia/festivais/mg-0551.jpg",
+          "width": 1333,
+          "height": 2000,
+          "band": "",
+          "venue": ""
+        },
+        {
+          "image": "/images/fotografia/festivais/mg-1201.jpg",
+          "width": 1333,
+          "height": 2000,
+          "band": "",
+          "venue": ""
+        },
+        {
+          "image": "/images/fotografia/festivais/mg-2326.jpg",
+          "width": 1333,
+          "height": 2000,
+          "band": "",
+          "venue": ""
+        },
+        {
+          "image": "/images/fotografia/festivais/mg-2402.jpg",
+          "width": 1333,
+          "height": 2000,
+          "band": "",
+          "venue": ""
+        },
+        {
+          "image": "/images/fotografia/festivais/edg01579.jpg",
+          "width": 1501,
+          "height": 2000,
+          "band": "",
+          "venue": ""
+        },
+        {
+          "image": "/images/fotografia/festivais/edg01965.jpg",
+          "width": 1500,
+          "height": 2000,
+          "band": "",
+          "venue": ""
+        },
+        {
+          "image": "/images/fotografia/festivais/edg02483.jpg",
+          "width": 1500,
+          "height": 2000,
+          "band": "",
+          "venue": ""
+        },
+        {
+          "image": "/images/fotografia/festivais/edg02631.jpg",
+          "width": 1500,
+          "height": 2000,
+          "band": "",
+          "venue": ""
+        },
+        {
+          "image": "/images/fotografia/festivais/gab-21.jpg",
+          "width": 1333,
+          "height": 2000,
+          "band": "Gab Ferreira",
+          "venue": "Balaclava Fest 2025"
+        },
+        {
+          "image": "/images/fotografia/festivais/greep-06.jpg",
+          "width": 1333,
+          "height": 2000,
+          "band": "greep",
+          "venue": ""
+        },
+        {
+          "image": "/images/fotografia/festivais/greep-20.jpg",
+          "width": 1333,
+          "height": 2000,
+          "band": "greep",
+          "venue": ""
+        },
+        {
+          "image": "/images/fotografia/festivais/stereolab-01.jpg",
+          "width": 1333,
+          "height": 2000,
+          "band": "stereolab",
+          "venue": ""
+        },
+        {
+          "image": "/images/fotografia/festivais/stereolab-02.jpg",
+          "width": 1333,
+          "height": 2000,
+          "band": "stereolab",
+          "venue": ""
+        },
+        {
+          "image": "/images/fotografia/festivais/winona-098.jpg",
+          "width": 1333,
+          "height": 2000,
+          "band": "Winona Riders",
+          "venue": "Balaclava Fest 2026"
+        },
+        {
+          "image": "/images/fotografia/festivais/winona-114.jpg",
+          "width": 1333,
+          "height": 2000,
+          "band": "Winona Riders",
+          "venue": "Balaclava Fest 2026"
+        },
+        {
+          "image": "/images/fotografia/festivais/ylt-3.jpg",
+          "width": 1333,
+          "height": 2000,
+          "band": "Yo La Tengo",
+          "venue": ""
+        },
+        {
+          "image": "/images/fotografia/festivais/yolatengo-09.jpg",
+          "width": 1333,
+          "height": 2000,
+          "band": "Yo La Tengo",
+          "venue": ""
+        },
+        {
+          "image": "/images/fotografia/festivais/yolatengo.jpg",
+          "width": 1333,
+          "height": 2000,
+          "band": "Yo La Tengo",
+          "venue": ""
+        }
+      ]
+    },
+    {
+      "label": {
+        "pt": "shows",
+        "en": "gigs"
+      },
+      "fourPerRow": true,
+      "photos": [
+        {
+          "image": "/images/fotografia/shows/mg-0821.jpg",
+          "width": 1333,
+          "height": 2000,
+          "band": "",
+          "venue": ""
+        },
+        {
+          "image": "/images/fotografia/shows/sophia-crowd-01.jpg",
+          "width": 2000,
+          "height": 1333,
+          "band": "magnólia",
+          "venue": "hangar 110, são paulo"
+        }
+      ]
+    },
+    {
+      "label": {
+        "pt": "35mm",
+        "en": "35mm"
+      },
+      "fourPerRow": false,
+      "photos": [
+        {
+          "image": "/images/fotografia/35mm/analog-250d-sophia-de-souza-36.jpg",
+          "width": 2000,
+          "height": 1326,
+          "band": "",
+          "venue": ""
+        },
+        {
+          "image": "/images/fotografia/35mm/fuji400-patrick-galvao-04.jpg",
+          "width": 1325,
+          "height": 2000,
+          "band": "",
+          "venue": ""
+        },
+        {
+          "image": "/images/fotografia/35mm/fuji400-patrick-galvao-16.jpg",
+          "width": 1325,
+          "height": 2000,
+          "band": "",
+          "venue": ""
+        },
+        {
+          "image": "/images/fotografia/35mm/fuji400-patrick-galvao-19.jpg",
+          "width": 1326,
+          "height": 2000,
+          "band": "",
+          "venue": ""
+        },
+        {
+          "image": "/images/fotografia/35mm/fuji400-patrick-galvao-21.jpg",
+          "width": 1325,
+          "height": 2000,
+          "band": "",
+          "venue": ""
+        },
+        {
+          "image": "/images/fotografia/35mm/fuji400-patrick-galvao-31.jpg",
+          "width": 2000,
+          "height": 1326,
+          "band": "",
+          "venue": ""
+        },
+        {
+          "image": "/images/fotografia/35mm/lab-bom-sophia-dias-de-souza-16.jpg",
+          "width": 2000,
+          "height": 1326,
+          "band": "",
+          "venue": ""
+        },
+        {
+          "image": "/images/fotografia/35mm/lab-bom-sophia-dias-de-souza-22.jpg",
+          "width": 2000,
+          "height": 1326,
+          "band": "",
+          "venue": ""
+        },
+        {
+          "image": "/images/fotografia/35mm/era-uma-vez-sophia-dias-de-souza-34.jpg",
+          "width": 2000,
+          "height": 1326,
+          "band": "",
+          "venue": ""
+        },
+        {
+          "image": "/images/fotografia/35mm/west-lab-sophia-dias-de-souza-22.jpg",
+          "width": 2000,
+          "height": 1326,
+          "band": "",
+          "venue": ""
+        },
+        {
+          "image": "/images/fotografia/35mm/recife-24p-sophia-de-souza-5.jpg",
+          "width": 2000,
+          "height": 1326,
+          "band": "",
+          "venue": ""
+        },
+        {
+          "image": "/images/fotografia/35mm/recife-24p-sophia-de-souza-7.jpg",
+          "width": 1326,
+          "height": 2000,
+          "band": "",
+          "venue": ""
+        },
+        {
+          "image": "/images/fotografia/35mm/recife-24p-sophia-de-souza-18.jpg",
+          "width": 2000,
+          "height": 1326,
+          "band": "",
+          "venue": ""
+        },
+        {
+          "image": "/images/fotografia/35mm/recife-24p-sophia-de-souza-26.jpg",
+          "width": 2000,
+          "height": 1326,
+          "band": "",
+          "venue": ""
+        }
+      ]
+    }
+  ]
+}

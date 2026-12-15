@@ -6,34 +6,38 @@ Vite + React 19 + TypeScript. Site estático, deploy automático no Fly.io a cad
 
 ```bash
 npm install
-npm run dev        # http://localhost:5173
-npm run images     # gera as fotos para web a partir de media/originals (macOS)
+npm run dev        # http://localhost:5173  (modo edição: /admin)
 npm run build      # gera dist/
 npm run typecheck
 ```
 
-## Fotos e cartazes
+## Fotos e cartazes: modo edição (`/admin`)
 
-Os arquivos originais (pesados) ficam em `media/originals/` — **fora do git e fora do site**.
-Cada pasta vira uma pilha automaticamente:
+As pilhas de **fotografia** e **design** são editadas no próprio site, em
+`https://portifolio-soph.fly.dev/admin` (não tem link no site). Entra com Google e dá pra:
+criar/renomear/reordenar/apagar pilhas, arrastar fotos pra dentro, escrever legendas, mudar a
+ordem arrastando (no celular, pelas setas ← →) e remover. **[ver no site]** mostra as páginas
+de verdade com o rascunho; **publicar** grava tudo num commit só na `main` e o GitHub Actions
+publica o site em ~2–3 min.
+
+- A foto é reduzida no navegador antes de subir (máx. 2000px, WebP), então pode subir o arquivo
+  direto da câmera. HEIC do iPhone só funciona no Safari; nos outros, exporte em JPEG.
+- Login: Google via Firebase (`src/editor/config.ts`). Quem pode entrar e quem grava no
+  repositório é decidido pelo worker em `cms-auth/` (Cloudflare), que usa um GitHub App:
+  o secret `ALLOWED_EMAILS` do worker (lista separada por vírgula; não fica no repositório,
+  que é público). Para mudar quem entra: `cd cms-auth && npx wrangler secret put ALLOWED_EMAILS`
+  e cole a lista nova. O efeito é imediato.
+
+Arquivos:
 
 ```
-media/originals/
-  fotografia/festivais/    pilha "festivais"
-  fotografia/shows/        pilha "shows"
-  fotografia/35mm/         pilha "35mm"
-  design/flyers/           pilha "flyers"
-  design/autorias/         pilha "autorias"
+content/fotografia.json    pilhas de fotos (nome pt/en, 4 por linha?, fotos + banda/local)
+content/design.json        pilhas de cartazes (nome pt/en, cartazes + título/evento/descrição)
+public/images/uploads/     imagens enviadas pelo modo edição
+src/content.ts             formato dos JSONs e montagem das pilhas
+src/editor/                modo edição (carregado só em /admin)
+cms-auth/                  worker do login (Cloudflare)
 ```
-
-Para adicionar/trocar/remover: coloque ou apague o arquivo na pasta e rode `npm run images`.
-O script cria a versão web (máx. 2000px, JPEG 80) em `public/images/<mesma pasta>/` com nome
-em minúsculas-com-hífen e atualiza `src/mediaManifest.json`. Faça commit de `public/images/`
-e do manifesto.
-
-Legendas (banda / local, título do cartaz) ficam em `src/portfolioContent.ts`, nos mapas
-`photoCaptions` e `posterInfo`, usando o id do arquivo (ex.: `stereolab-02`). Foto sem
-legenda não mostra tooltip.
 
 ## Estrutura
 
@@ -41,12 +45,13 @@ legenda não mostra tooltip.
 public/
   favicon.svg
   brand/doodle.png          doodle branco (home, sobre mim)
-  images/…                  gerado por `npm run images` — não editar à mão
-scripts/optimize-images.mjs
+  images/…                  fotos e cartazes (uploads/ = enviados pelo modo edição)
+content/                    pilhas (editadas em /admin)
 src/
   App.tsx                   rotas por hash + idioma [pt / en]
-  portfolioContent.ts       todos os textos (pt/en), legendas e montagem das pilhas
-  mediaManifest.json        gerado
+  content.ts                pilhas a partir de content/
+  portfolioContent.ts       textos (pt/en)
+  editor/                   modo edição
   index.css                 estilos
   components/
     TopNavigation.tsx       menu + seletor de idioma
@@ -69,3 +74,4 @@ src/
 | `#/design`      | design       |
 | `#/contato`     | contato      |
 | `#/sobre`       | sobre mim    |
+| `/admin`        | modo edição  |

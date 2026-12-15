@@ -13,8 +13,6 @@ type Phase = "piles" | "leaving" | "open"
 
 const PILE_ANGLES = [-6, 4, -2]
 /** Piles shown as a uniform grid, 4 photos per row. */
-const FOUR_PER_ROW = new Set(["festivais", "shows"])
-
 export function PhotographyGallery({
   lang,
   label,
@@ -105,7 +103,7 @@ export function PhotographyGallery({
               </button>
               <h1>{t(pile.label, lang)}</h1>
             </div>
-            <div className={`gallery-grid ${FOUR_PER_ROW.has(pile.id) ? "gallery-grid--four" : ""}`}>
+            <div className={`gallery-grid ${pile.fourPerRow ? "gallery-grid--four" : ""}`}>
               {pile.items.map((item) => (
                 <figure
                   className={`gallery-item gallery-item--${item.format}`}

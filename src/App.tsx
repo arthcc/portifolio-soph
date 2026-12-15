@@ -1,4 +1,4 @@
-import { useEffect, useMemo, useState, type MouseEvent } from "react"
+import { lazy, Suspense, useEffect, useMemo, useState, type MouseEvent } from "react"
 import { AboutPage } from "./components/AboutPage"
 import { CommunicationPage } from "./components/CommunicationPage"
 import { ContactPage } from "./components/ContactPage"
@@ -7,8 +7,22 @@ import { HomeCanvas } from "./components/HomeCanvas"
 import { PhotographyGallery } from "./components/PhotographyGallery"
 import { TopNavigation } from "./components/TopNavigation"
 import { portfolioContent, t, type Lang } from "./portfolioContent"
+import {
+  buildPhotoPiles,
+  buildPosterPiles,
+  publishedDesign,
+  publishedPhotography,
+} from "./content"
+import { isDirty, useDraft } from "./editor/draft"
+import { navigate, ROUTE_CHANGE } from "./navigate"
 
-type Route = "home" | "gallery" | "communication" | "design" | "contact" | "about"
+// Edit mode: only downloaded when someone opens /admin.
+const EditorPage = lazy(() => import("./editor/EditorPage"))
+
+const publishedPhotoPiles = buildPhotoPiles(publishedPhotography)
+const publishedPosterPiles = buildPosterPiles(publishedDesign)
+
+type Route = "home" | "gallery" | "communication" | "design" | "contact" | "about" | "editor"
 
 const ROUTES: Record<string, Route> = {
   "#/fotografia": "gallery",
@@ -22,7 +36,8 @@ const HREFS = Object.fromEntries(
   Object.entries(ROUTES).map(([href, route]) => [route, href]),
 ) as Partial<Record<Route, string>>
 
-const getRoute = (): Route => ROUTES[window.location.hash] ?? "home"
+const getRoute = (): Route =>
+  /^\/admin\/?$/.test(window.location.pathname) ? "editor" : (ROUTES[window.location.hash] ?? "home")
 
 const LANG_KEY = "sophia-lino-lang"
 const getInitialLang = (): Lang => {
@@ -43,13 +58,22 @@ export default function App() {
     home,
     photography,
     communication,
-    design,
     contact,
     about,
   } = portfolioContent
   const [route, setRoute] = useState(getRoute)
   const [lang, setLang] = useState<Lang>(getInitialLang)
   const [designLeaving, setDesignLeaving] = useState(false)
+  const draft = useDraft()
+  // While editing, the pages show the draft (with unpublished uploads).
+  const photoPiles = useMemo(() => {
+    if (!draft) return publishedPhotoPiles
+    return buildPhotoPiles(draft.photography, (path) => draft.previews[path] ?? path)
+  }, [draft])
+  const posterPiles = useMemo(() => {
+    if (!draft) return publishedPosterPiles
+    return buildPosterPiles(draft.design, (path) => draft.previews[path] ?? path)
+  }, [draft])
   const cableLabels = useMemo(
     () => ({
       reset: t(ui.cables.reset, lang),
@@ -63,8 +87,11 @@ export default function App() {
 
   useEffect(() => {
     const updateRoute = () => setRoute(getRoute())
-    window.addEventListener("hashchange", updateRoute)
-    return () => window.removeEventListener("hashchange", updateRoute)
+    const events = ["hashchange", "popstate", ROUTE_CHANGE]
+    for (const name of events) window.addEventListener(name, updateRoute)
+    return () => {
+      for (const name of events) window.removeEventListener(name, updateRoute)
+    }
   }, [])
 
   useEffect(() => {
@@ -91,10 +118,30 @@ export default function App() {
     }, 260)
   }
 
+  if (route === "editor") {
+    return (
+      <Suspense fallback={null}>
+        <EditorPage />
+      </Suspense>
+    )
+  }
+
   const shellClass = route === "home" ? "landing-shell" : `${route}-shell page-shell`
 
   return (
     <main className={shellClass}>
+      {isDirty(draft) && (
+        <a
+          className="draft-badge"
+          href="/admin"
+          onClick={(event) => {
+            event.preventDefault()
+            navigate("/admin")
+          }}
+        >
+          rascunho, ainda não publicado · <u>voltar a editar</u>
+        </a>
+      )}
       <TopNavigation
         lang={lang}
         onLangChange={setLang}
@@ -109,7 +156,7 @@ export default function App() {
         <PhotographyGallery
           lang={lang}
           label={photography.label}
-          piles={photography.piles}
+          piles={photoPiles}
           backLabel={ui.back}
         />
       ) : route === "communication" ? (
@@ -117,7 +164,7 @@ export default function App() {
       ) : route === "design" ? (
         <DesignPage
           lang={lang}
-          piles={design.piles}
+          piles={posterPiles}
           backLabel={ui.back}
           reshuffleLabel={ui.reshuffle}
           leaving={designLeaving}

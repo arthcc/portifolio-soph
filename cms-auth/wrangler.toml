@@ -1,0 +1,19 @@
+# Login do modo edição (/admin) com Google (Firebase): ponte entre o site e o GitHub.
+# Deploy: cd cms-auth && npx wrangler deploy
+name = "sophia-cms-auth"
+main = "worker.js"
+compatibility_date = "2026-12-01"
+
+[vars]
+# Sites que podem abrir o painel (separados por vírgula)
+ALLOWED_ORIGINS = "https://portifolio-soph.fly.dev,http://localhost:5173"
+GITHUB_REPO = "arthcc/portifolio-soph"
+# id do projeto Firebase (o resto da config fica em src/editor/config.ts)
+FIREBASE_PROJECT_ID = "sophia-lino-portfolio"
+
+# Secrets (npx wrangler secret put NOME):
+#   GITHUB_APP_ID           id do GitHub App
+#   GITHUB_APP_PRIVATE_KEY  conteúdo do .pem do GitHub App
+#   SESSION_SECRET          texto aleatório longo (assina as sessões)
+#   ALLOWED_EMAILS          quem pode entrar: e-mails do Google separados por vírgula
+#                           (secret, não var: o repositório é público)

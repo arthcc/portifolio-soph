@@ -1098,3 +1098,24 @@
     opacity: 1;
   }
 }
+
+/* ---------- edit mode: draft preview badge ---------- */
+
+.draft-badge {
+  position: fixed;
+  z-index: 60;
+  bottom: 1.2rem;
+  left: 50%;
+  padding: 0.55rem 1rem;
+  background: var(--paper);
+  color: var(--ink);
+  font-family: var(--mono);
+  font-size: 0.78rem;
+  white-space: nowrap;
+  transform: translateX(-50%) rotate(-1deg);
+  box-shadow: 0 8px 24px rgb(0 0 0 / 0.5);
+}
+
+.draft-badge:hover {
+  transform: translateX(-50%) rotate(1deg);
+}

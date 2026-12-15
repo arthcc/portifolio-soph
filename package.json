@@ -8,10 +8,10 @@
     "build": "vite build",
     "preview": "vite preview",
     "typecheck": "tsc --noEmit",
-    "format": "oxfmt",
-    "images": "node scripts/optimize-images.mjs"
+    "format": "oxfmt"
   },
   "dependencies": {
+    "firebase": "^13.5.1",
     "react": "^19.0.0",
     "react-dom": "^19.0.0"
   },
